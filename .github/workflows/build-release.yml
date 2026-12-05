@@ -1,3 +1,4 @@
+
 name: Build DynamicIsland Release
 
 on:
@@ -24,13 +25,8 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Verify source ZIP
-        shell: bash
         run: |
-          if [[ ! -f "$SOURCE_ZIP" ]]; then
-            echo "Source ZIP tidak ditemukan: $SOURCE_ZIP"
-            echo "Pastikan ZIP diunggah ke root repository, atau ubah SOURCE_ZIP di workflow."
-            exit 1
-          fi
+          test -f "$SOURCE_ZIP"
           unzip -t "$SOURCE_ZIP"
 
       - name: Set up Java 17
@@ -43,10 +39,9 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK 36
-        run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Extract source ZIP in runner workspace
+      - name: Extract source ZIP
         shell: bash
         run: |
           mkdir -p "$RUNNER_TEMP/dynamicisland-source"
@@ -54,17 +49,32 @@ jobs:
 
           GRADLEW="$(find "$RUNNER_TEMP/dynamicisland-source" -type f -name gradlew -print -quit)"
           if [[ -z "$GRADLEW" ]]; then
-            echo "gradlew tidak ditemukan di dalam ZIP."
+            echo "::error::gradlew tidak ditemukan."
             exit 1
           fi
 
           PROJECT_DIR="$(dirname "$GRADLEW")"
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
           chmod +x "$GRADLEW"
-          echo "Project ditemukan: $PROJECT_DIR"
+
+      - name: Validate TouchController
+        shell: bash
+        run: |
+          FILE="$(find "$PROJECT_DIR" -name TouchController.java -print -quit)"
+          if [[ -z "$FILE" ]]; then
+            echo "::error::TouchController.java tidak ditemukan."
+            exit 1
+          fi
+
+          echo "Memeriksa cancelHold() pada $FILE"
+
+          if ! grep -Eq 'void[[:space:]]+cancelHold[[:space:]]*\(' "$FILE"; then
+            echo "::error::Metode cancelHold() belum dideklarasikan. Source perlu diperbaiki."
+            grep -n -C 5 'cancelHold' "$FILE" || true
+            exit 1
+          fi
 
       - name: Build Release APK
-        shell: bash
         run: |
           cd "$PROJECT_DIR"
           ./gradlew --no-daemon clean assembleRelease
@@ -76,4 +86,3 @@ jobs:
           path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
           retention-days: 14
-          
