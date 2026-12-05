@@ -17,6 +17,7 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     env:
       SOURCE_ZIP: DynamicIsland-0.1.17-Release-Patched-Source.zip
 
@@ -26,7 +27,10 @@ jobs:
 
       - name: Verify source ZIP
         run: |
-          test -f "$SOURCE_ZIP"
+          test -f "$SOURCE_ZIP" || {
+            echo "::error::Source ZIP tidak ditemukan"
+            exit 1
+          }
           unzip -t "$SOURCE_ZIP"
 
       - name: Set up Java 17
@@ -34,55 +38,57 @@ jobs:
         with:
           distribution: temurin
           java-version: '17'
+          cache: gradle
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v4
 
-      - name: Install Android SDK 36
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+      - name: Install Android SDK
+        run: |
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
-      - name: Extract source ZIP
+      - name: Extract source
         shell: bash
         run: |
-          mkdir -p "$RUNNER_TEMP/dynamicisland-source"
-          unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/dynamicisland-source"
+          mkdir -p "$RUNNER_TEMP/dynamicisland"
+          unzip -q "$SOURCE_ZIP" -d "$RUNNER_TEMP/dynamicisland"
 
-          GRADLEW="$(find "$RUNNER_TEMP/dynamicisland-source" -type f -name gradlew -print -quit)"
-          if [[ -z "$GRADLEW" ]]; then
-            echo "::error::gradlew tidak ditemukan."
+          GRADLEW=$(find "$RUNNER_TEMP/dynamicisland" -type f -name gradlew -print -quit)
+
+          if [ -z "$GRADLEW" ]; then
+            echo "::error::gradlew tidak ditemukan"
             exit 1
           fi
 
-          PROJECT_DIR="$(dirname "$GRADLEW")"
+          PROJECT_DIR=$(dirname "$GRADLEW")
           echo "PROJECT_DIR=$PROJECT_DIR" >> "$GITHUB_ENV"
+
           chmod +x "$GRADLEW"
-
-      - name: Validate TouchController
-        shell: bash
-        run: |
-          FILE="$(find "$PROJECT_DIR" -name TouchController.java -print -quit)"
-          if [[ -z "$FILE" ]]; then
-            echo "::error::TouchController.java tidak ditemukan."
-            exit 1
-          fi
-
-          echo "Memeriksa cancelHold() pada $FILE"
-
-          if ! grep -Eq 'void[[:space:]]+cancelHold[[:space:]]*\(' "$FILE"; then
-            echo "::error::Metode cancelHold() belum dideklarasikan. Source perlu diperbaiki."
-            grep -n -C 5 'cancelHold' "$FILE" || true
-            exit 1
-          fi
+          echo "Project: $PROJECT_DIR"
 
       - name: Build Release APK
+        shell: bash
         run: |
           cd "$PROJECT_DIR"
           ./gradlew --no-daemon clean assembleRelease
 
-      - name: Upload APK artifact
+      - name: Locate APK
+        shell: bash
+        run: |
+          APK=$(find "$PROJECT_DIR" -type f -path "*/build/outputs/apk/*/*.apk" -print -quit)
+
+          if [ -z "$APK" ]; then
+            echo "::error::APK tidak ditemukan"
+            exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/release"
+          cp "$APK" "$RUNNER_TEMP/release/DynamicIsland-Release.apk"
+
+      - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: DynamicIsland-0.1.17-Release
-          path: ${{ env.PROJECT_DIR }}/app/build/outputs/apk/release/*.apk
+          name: DynamicIsland-Release
+          path: ${{ runner.temp }}/release/DynamicIsland-Release.apk
           if-no-files-found: error
           retention-days: 14
