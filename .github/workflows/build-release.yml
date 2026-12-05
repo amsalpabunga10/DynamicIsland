@@ -8,7 +8,7 @@ on:
       - main
       - master
     paths:
-      - 'DynamicIsland-0.1.17-Release-Patched-Source.zip'
+      - 'DynamicIsland-0.1.17-Release-Patched-Fixed.zip'
       - '.github/workflows/build-release.yml'
 
 permissions:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
 
     env:
-      SOURCE_ZIP: DynamicIsland-0.1.17-Release-Patched-Source.zip
+      SOURCE_ZIP: DynamicIsland-0.1.17-Release-Patched-Fixed.zip
 
     steps:
       - name: Checkout repository
