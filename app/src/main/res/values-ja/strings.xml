@@ -788,4 +788,11 @@
     <string name="search_terms_screen_recording">画面録画 録画 レコーダー キャプチャ タイマー 停止 チップ オフ 無効</string>
     <string name="setting_peek_pull_buttons">下に引いてボタンを表示</string>
     <string name="setting_peek_pull_buttons_desc">通知カードをボタンなしで開きます。カードを下に引くとボタンを表示します。</string>
+    <string name="island_wifi">Wi-Fi</string>
+    <string name="island_bluetooth">Bluetooth</string>
+    <string name="landscape_alignment_title">横向きの位置調整</string>
+    <string name="landscape_alignment_desc">横向き画面やゲーム中のアイランド位置を微調整します。</string>
+    <string name="landscape_alignment_x">横位置 (X)</string>
+    <string name="landscape_alignment_y">縦位置 (Y)</string>
+    <string name="landscape_alignment_reset">位置をリセット</string>
 </resources>

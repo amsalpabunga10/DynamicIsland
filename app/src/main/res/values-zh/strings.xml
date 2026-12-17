@@ -788,4 +788,11 @@
     <string name="search_terms_screen_recording">屏幕录制 录屏 录制 截取 计时 停止 胶囊 关闭 禁用</string>
     <string name="setting_peek_pull_buttons">下拉显示按钮</string>
     <string name="setting_peek_pull_buttons_desc">通知卡片打开时不显示按钮。向下拉动卡片即可显示。</string>
+    <string name="island_wifi">Wi-Fi</string>
+    <string name="island_bluetooth">蓝牙</string>
+    <string name="landscape_alignment_title">横屏位置调整</string>
+    <string name="landscape_alignment_desc">微调横屏和游戏中灵动岛的位置。</string>
+    <string name="landscape_alignment_x">水平位置 (X)</string>
+    <string name="landscape_alignment_y">垂直位置 (Y)</string>
+    <string name="landscape_alignment_reset">重置位置</string>
 </resources>

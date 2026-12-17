@@ -788,4 +788,11 @@
     <string name="search_terms_screen_recording">запись экрана запись рекордер захват таймер остановить чип выключить отключить</string>
     <string name="setting_peek_pull_buttons">Кнопки по свайпу вниз</string>
     <string name="setting_peek_pull_buttons_desc">Карточки уведомлений открываются без кнопок. Потяните карточку вниз, чтобы их показать.</string>
+    <string name="island_wifi">Wi-Fi</string>
+    <string name="island_bluetooth">Bluetooth</string>
+    <string name="landscape_alignment_title">Настройка положения в альбомном режиме</string>
+    <string name="landscape_alignment_desc">Точная настройка положения острова в альбомном режиме и играх.</string>
+    <string name="landscape_alignment_x">Положение по горизонтали (X)</string>
+    <string name="landscape_alignment_y">Положение по вертикали (Y)</string>
+    <string name="landscape_alignment_reset">Сбросить положение</string>
 </resources>
