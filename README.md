@@ -1,54 +1,106 @@
-DynamicIsland Patched
+# DynamicIsland Patched
 
-<p align="center">
-  <b>A refined and customized Dynamic Island experience for Android.</b>
-</p><p align="center">
-  **Maintained and developed by Novaa**
-</p>---
+# Developed & Patched by @Novaa
 
-About
+DynamicIsland Patched is a customized and independently maintained modification of the original DynamicIsland project.
 
-DynamicIsland Patched is an independently maintained fork of Dynamic Island, featuring custom modifications, interface improvements, compatibility adjustments, and additional functionality.
-
-This project focuses on improving the Dynamic Island experience with enhanced positioning, notification handling, lockscreen integration, and customization options.
-
-Project
-
-- Project: DynamicIsland Patched
-- Developer & Maintainer: Amsalpabunga
-- Package: "dev.android.dynamicisland"
-- Version: 0.1.18
-- Platform: Android 15+
-- Repository: https://github.com/amsalpabunga10/DynamicIsland
-
-Development Goals
-
-- Custom landscape positioning.
-- Adjustable island X/Y positioning.
-- Improved lockscreen visibility.
-- Expanded notification compatibility.
-- Support for system and user application notifications.
-- Incoming call integration.
-- Removal of unnecessary application filtering.
-- Improved stability and compatibility.
-
-Credits
-
-This project is based on the original Dynamic Island project by sampple-korea.
-
-Original project: https://github.com/sampple-korea/dynamicisland
-
-The original source code is distributed under the MIT License. Original copyright notices and license terms are retained.
-
-All original components remain credited to their respective authors. Custom modifications and independently developed contributions are maintained by Amsalpabunga.
-
-Disclaimer
-
-DynamicIsland Patched is an unofficial community-maintained fork. It is not affiliated with, endorsed by, or supported by the original project author.
-
-Use at your own risk. Compatibility and functionality may vary depending on the Android version and device.
+This version focuses on expanding the Dynamic Island experience, improving system integration, redesigning selected settings, and adding more control over notifications, calls, lock screen behavior, landscape layout, and system shortcuts.
 
 ---
 
-DynamicIsland Patched
-Maintained by Amsalpabunga.
+# Developer
+
+Patch Developer: @Novaa
+Project: DynamicIsland Patched
+Base Version: DynamicIsland by sampple-korea
+Development: Independent patch and customization
+
+# Original Project & Credits
+
+This project is based on the original work by sampple-korea.
+
+- Original Developer: "@sampple-korea" (https://github.com/sampple-korea)
+- Original Source Code: https://github.com/sampple-korea/dynamicisland
+- Original Releases: https://github.com/sampple-korea/dynamicisland/releases
+
+All original work remains credited to its respective author. This repository contains modifications and additional development by @Novaa.
+
+# Main Modifications
+
+1. Lock Screen Integration
+
+- Expanded Dynamic Island visibility on the lock screen.
+- Always-visible pill behavior.
+- Improved notification visibility while the device is locked.
+- Lock screen behavior customization.
+
+2. Landscape Customization
+
+- Custom landscape positioning.
+- Adjustable horizontal (X) and vertical (Y) alignment.
+- Landscape layout customization.
+- Improved positioning for full-screen applications and games.
+
+3. Notification System
+
+- Expanded notification handling.
+- Support for displaying notifications through Dynamic Island.
+- Improved notification presentation.
+- Custom notification behavior and appearance.
+
+4. Call Integration
+
+- Incoming call notification integration.
+- Call information displayed through Dynamic Island.
+- Call action controls, including answer and decline where supported.
+- Improved call card behavior.
+- Call-related notification handling.
+
+5. System Shortcuts
+
+- Expanded shortcut integration.
+- Quick access to supported system controls.
+- Bluetooth shortcut.
+- Hotspot shortcut.
+- Rotation shortcut.
+- Battery information.
+- Additional system tools as supported by the implementation.
+
+6. Interface & Customization
+
+- Modified settings menu.
+- Expanded customization options.
+- Improved Dynamic Island behavior.
+- Additional layout and appearance adjustments.
+
+---
+
+# Development & Patch Ownership
+
+The original project serves as the foundation of this modification.
+
+@Novaa is responsible for the modifications, additional features, customization, maintenance, and development introduced in DynamicIsland Patched.
+
+Original source code and contributions remain credited to their respective authors.
+
+This project does not claim ownership of the original DynamicIsland codebase.
+
+# Compatibility
+
+Compatibility depends on Android version, System UI implementation, device manufacturer, and LSPosed environment.
+Some features may behave differently across devices.
+
+# Disclaimer
+
+DynamicIsland Patched is an unofficial community modification. It is not affiliated with or endorsed by the original developer or any device manufacturer.
+
+Use at your own responsibility.
+
+# License & Attribution
+
+The original project is licensed under the MIT License.
+
+Original copyright and license notices must remain intact. Modifications by @Novaa do not transfer ownership of the original source code.
+
+Original Project: sampple-korea
+Patch Developer & Maintainer: @Novaa
