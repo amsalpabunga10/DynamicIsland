@@ -3,7 +3,7 @@ DynamicIsland Patched
 <p align="center">
   <b>A refined and customized Dynamic Island experience for Android.</b>
 </p><p align="center">
-  **Maintained and developed by Amsalpabunga**
+  **Maintained and developed by Novaa**
 </p>---
 
 About
