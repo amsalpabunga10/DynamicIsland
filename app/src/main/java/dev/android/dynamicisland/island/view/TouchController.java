@@ -76,13 +76,7 @@ final class TouchController {
     private Axis axis = Axis.UNDECIDED;
     private boolean stackDragging;
     private VelocityTracker velocity;
-    private final Runnable longPress = () -> {
-        if (downOnPill && !dragging && scene.iMode != null && scene.mode == Mode.COMPACT) {
-            scene.iMode.hideByGesture();
-            ignoreGesture = true;
-            view.scheduleFrame();
-        }
-    };
+    private final Runnable longPress;
 
     TouchController(IslandView view, IslandHost host, Metrics m, Scene scene, Shapes shapes, Director director, ButtonPress buttons) {
         this.view = view;
@@ -94,6 +88,13 @@ final class TouchController {
         this.director = director;
         this.buttons = buttons;
         this.touchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
+        this.longPress = () -> {
+            if (downOnPill && !dragging && scene.iMode != null && scene.mode == Mode.COMPACT) {
+                scene.iMode.hideByGesture();
+                ignoreGesture = true;
+                view.scheduleFrame();
+            }
+        };
     }
 
     /** Position of the finger that started the gesture; a second finger never moves it. */
