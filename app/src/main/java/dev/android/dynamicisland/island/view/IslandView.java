@@ -728,10 +728,12 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
         if (Math.abs(clamped - scene.shade) < Scene.SHADE_PULLED_EPS) return;
         scene.shade = clamped;
         if (clamped > SHADE_COLLAPSE_AT && scene.mode == Mode.EXPANDED) collapse();
-        // Universal visibility mode: do not fade, shrink, or hide the pill when QS/shade opens.
-        // The window is a trusted SystemUI sub-panel positioned above the notification shade.
-        scene.shadeGone = false;
-        if (springs.shadeGate.value() < 0.999f) springs.shadeGate.animateTo(1f, .32f, 1f);
+        if (clamped > SHADE_GONE_AT) {
+            scene.shadeGone = true;
+        } else if (clamped < SHADE_BACK_AT) {
+            scene.shadeGone = false;
+        }
+        retargetVisibilityGate();
         scheduleFrame();
         notifyHost();
     }
