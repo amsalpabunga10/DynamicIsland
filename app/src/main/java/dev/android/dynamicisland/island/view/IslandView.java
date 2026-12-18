@@ -734,8 +734,11 @@ public final class IslandView extends View implements Choreographer.FrameCallbac
             scene.shadeGone = false;
         }
         retargetVisibilityGate();
-        scheduleFrame();
-        notifyHost();
+        // Once fully faded, further shade movement needs no island frames.
+        if (!scene.frozenByShade()) {
+            scheduleFrame();
+            notifyHost();
+        }
     }
 
     /**
