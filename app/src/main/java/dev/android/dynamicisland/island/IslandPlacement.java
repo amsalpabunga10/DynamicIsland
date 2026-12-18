@@ -267,7 +267,7 @@ final class IslandPlacement {
             boolean cancelled = sleepExitVisible && !sleepFinished && !dozing && barState == BAR_STATE_SHADE;
             sleepExitVisible = false;
             // Also cover swipe/no-lock devices, which may never emit a keyguard -> shade change.
-            revealPending = !cancelled;
+            revealPending = !cancelled && barState == BAR_STATE_SHADE;
             updateSuppression();
             if (view != null) view.setSleeping(false);
             if (revealPending && !dozing && barState == BAR_STATE_SHADE) main.postDelayed(revealTimer, UNLOCK_REVEAL_DELAY_MS);
