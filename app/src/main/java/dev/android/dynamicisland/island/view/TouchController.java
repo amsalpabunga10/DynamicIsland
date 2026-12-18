@@ -76,7 +76,6 @@ final class TouchController {
     private Axis axis = Axis.UNDECIDED;
     private boolean stackDragging;
     private VelocityTracker velocity;
-    private final Runnable longPress;
 
     TouchController(IslandView view, IslandHost host, Metrics m, Scene scene, Shapes shapes, Director director, ButtonPress buttons) {
         this.view = view;
@@ -88,13 +87,6 @@ final class TouchController {
         this.director = director;
         this.buttons = buttons;
         this.touchSlop = ViewConfiguration.get(view.getContext()).getScaledTouchSlop();
-        this.longPress = () -> {
-            if (downOnPill && !dragging && scene.iMode != null && scene.mode == Mode.COMPACT) {
-                scene.iMode.hideByGesture();
-                ignoreGesture = true;
-                view.scheduleFrame();
-            }
-        };
     }
 
     /** Position of the finger that started the gesture; a second finger never moves it. */
@@ -126,13 +118,8 @@ final class TouchController {
         switch (action) {
             case MotionEvent.ACTION_DOWN:
                 down(e);
-                if (downOnPill && scene.iMode != null && scene.mode == Mode.COMPACT) {
-                    view.removeCallbacks(longPress);
-                    view.postDelayed(longPress, ViewConfiguration.getLongPressTimeout());
-                }
                 break;
             case MotionEvent.ACTION_UP:
-                view.removeCallbacks(longPress);
                 up(e);
                 break;
             case MotionEvent.ACTION_MOVE:
@@ -145,7 +132,6 @@ final class TouchController {
                 }
                 break;
             case MotionEvent.ACTION_CANCEL:
-                view.removeCallbacks(longPress);
                 cancel(e);
                 break;
             case MotionEvent.ACTION_OUTSIDE:
@@ -329,7 +315,6 @@ final class TouchController {
         }
         if (!dragging && (Math.abs(dx) > touchSlop || Math.abs(dy) > touchSlop)) {
             dragging = true;
-            view.removeCallbacks(longPress);
             if(scene.iMode!=null) scene.iMode.releasePress();
             buttons.release();
             sp.press.animateTo(1.0f, Motion.PRESS_UP);

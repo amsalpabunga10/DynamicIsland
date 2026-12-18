@@ -307,10 +307,7 @@ final class IslandPlacement {
         boolean landscapeShown = ModuleSettings.showInLandscape();
         boolean fullscreen = statusBarWindowState != 0
                 && !(portrait ? ModuleSettings.showInFullscreen() : landscapeShown);
-        // Let the pill finish its liquid shrink before keyguard/AOD takes over the window.
-        boolean sleepTransition = sleeping && sleepExitVisible;
-        boolean suppressed = !sleepTransition
-                && (locked || fullscreen || (landscapeSuppressed && !landscapeShown) || revealPending);
+        boolean suppressed = fullscreen || (landscapeSuppressed && !landscapeShown) || revealPending;
         if (suppressed != lastSuppressed) {
             lastSuppressed = suppressed;
             XLog.event("island " + (suppressed ? "hidden" : "shown") + " (keyguard=" + locked + " dozing=" + dozing + " sleeping=" + sleeping + " fullscreen=" + fullscreen

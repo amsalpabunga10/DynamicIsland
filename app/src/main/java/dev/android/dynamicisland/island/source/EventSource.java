@@ -80,11 +80,6 @@ public final class EventSource {
     /** How long each popup is shown once it is on screen. */
     private final Map<String, Long> shownFor = new java.util.HashMap<>();
     private boolean shadeOpen;
-    /** Events created under the shade are held until it closes. */
-    private final Map<String, Long> deferredAt = new java.util.HashMap<>();
-    /** Events already visible when the shade opens get their full lifetime again on close. */
-    private final Set<String> pausedAtShade = new LinkedHashSet<>();
-    private static final long MAX_DEFERRED_AGE_MS = 30_000L;
     /** Last known on/off state per quick-setting name, to announce only real changes. */
     private final Map<String, Boolean> toggleState = new LinkedHashMap<>();
     /** Torch state per camera id; the flashlight counts as on while any camera's torch is on. */
@@ -259,7 +254,7 @@ public final class EventSource {
         if (baseline) {
             return; // already on when System UI started: no change to announce
         }
-        if (shadeOpen || !ModuleSettings.eventToggles()) {
+        if (!ModuleSettings.eventToggles()) {
             return;
         }
         if (on && "hotspot".equals(name) && ModuleSettings.hotspotCard()) {
@@ -325,10 +320,6 @@ public final class EventSource {
 
     /** Adds the events that are still alive and schedules the refresh that removes them. */
     public void collect(List<IslandItem> out) {
-        if (shadeOpen) {
-            pruneBluetooth();
-            return;
-        }
         if (events.isEmpty()) {
             pruneBluetooth();
             return;
@@ -355,57 +346,25 @@ public final class EventSource {
         }
     }
 
-    /** Events are deferred under QS; existing popups resume with a full display time when it closes. */
+    /**
+     * The shade opened or closed. Event cards continue to be collected while it is open because the island window
+     * is layered above the notification shade.
+     */
     public void setShadeOpen(boolean open) {
         if (open == shadeOpen) return;
-        long now = SystemClock.uptimeMillis();
-        if (open) {
-            pausedAtShade.clear();
-            deferredAt.clear();
-            for (Iterator<Map.Entry<String, IslandItem>> it = events.entrySet().iterator(); it.hasNext();) {
-                Map.Entry<String, IslandItem> entry = it.next();
-                if (entry.getValue().expiresAtUptime <= now) {
-                    shownFor.remove(entry.getKey());
-                    it.remove();
-                } else {
-                    pausedAtShade.add(entry.getKey());
-                }
-            }
-            shadeOpen = true;
-        } else {
-            shadeOpen = false;
-            for (String key : new ArrayList<>(events.keySet())) {
-                IslandItem item = events.get(key);
-                Long duration = shownFor.get(key);
-                if (item == null || duration == null) continue;
-                if (pausedAtShade.contains(key)) {
-                    item.expiresAtUptime = now + duration;
-                } else if (deferredAt.containsKey(key)) {
-                    long age = now - deferredAt.get(key);
-                    if (age > MAX_DEFERRED_AGE_MS) {
-                        events.remove(key);
-                        shownFor.remove(key);
-                    } else {
-                        item.expiresAtUptime = now + duration;
-                    }
-                }
-            }
-            pausedAtShade.clear();
-            deferredAt.clear();
-        }
+        shadeOpen = open;
+        // The island window is a SystemUI sub-panel above the shade, so events remain visible in QS.
         onChange.run();
     }
 
     private void show(IslandItem item, long ttlMs) {
-        long now = SystemClock.uptimeMillis();
         long shown = Math.max(ttlMs, ModuleSettings.popupMillis());
         shownFor.put(item.key, shown);
-        item.expiresAtUptime = now + shown;
-        item.postTime = now;
+        item.expiresAtUptime = SystemClock.uptimeMillis() + shown;
+        item.postTime = SystemClock.uptimeMillis();
         item.transientPopup = true;
         events.remove(item.key);
         events.put(item.key, item);
-        if (shadeOpen) deferredAt.put(item.key, now);
         onChange.run();
     }
 
