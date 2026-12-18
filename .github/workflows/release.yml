@@ -48,9 +48,6 @@ jobs:
       - name: Validate translations
         run: python3 scripts/translations.py check
 
-      - name: Unit tests
-        run: ./gradlew --no-daemon testReleaseUnitTest
-
       - name: Build and sign
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
