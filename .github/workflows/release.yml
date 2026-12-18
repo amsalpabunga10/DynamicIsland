@@ -60,7 +60,7 @@ jobs:
           fi
           mkdir -p release-keys
           echo "$KEYSTORE_BASE64" | base64 -d > release-keys/release.jks
-          scripts/sign.sh release-keys/release.jks "${KEYSTORE_ALIAS:-dynamicisland}"
+          bash scripts/sign.sh release-keys/release.jks "${KEYSTORE_ALIAS:-dynamicisland}"
           rm -f release-keys/release.jks
 
       - name: Prepare or publish the release
